@@ -6,10 +6,6 @@
   <meta name="theme-color" content="#f6f4ee" />
   <title>MACA AL QUR-ĀN SAK MAKNANÉ — Masjid Al-Marhamah</title>
   <style>
-    /* =========================================================================
-       WARM SERAMBI THEME — FAMILIER, SANTAI, TEDUH & TIDAK KAKU
-       (PURE CSS — ZERO EXTERNAL CDN)
-       ========================================================================= */
     :root {
       --bg-page: #f6f4ee;
       --bg-card: #ffffff;
@@ -57,13 +53,8 @@
       --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
@@ -92,13 +83,8 @@
       color: inherit;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* =========================================================================
-       LAYOUT WRAPPER (MOBILE-FIRST SINGLE COLUMN MAX-WIDTH 560PX)
-       ========================================================================= */
     .app-shell {
       width: 100%;
       max-width: 560px;
@@ -109,9 +95,7 @@
       gap: 14px;
     }
 
-    /* =========================================================================
-       TOP BAR (RINGAN & BERSAHABAT)
-       ========================================================================= */
+    /* TOP BAR */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -134,49 +118,15 @@
       box-shadow: 0 2px 8px rgba(20, 56, 44, 0.05);
       transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
+    .status-badge:active { transform: scale(0.95); }
+    .status-badge.is-synced { background: var(--emerald-50); border-color: var(--border-emerald); color: var(--emerald-800); }
+    .status-badge.is-syncing { background: var(--gold-50); border-color: var(--border-gold); color: var(--gold-700); }
+    .status-badge.is-error { background: var(--rose-100); border-color: var(--rose-border); color: #991b1b; }
 
-    .status-badge:active {
-      transform: scale(0.95);
-    }
-
-    .status-badge.is-synced {
-      background: var(--emerald-50);
-      border-color: var(--border-emerald);
-      color: var(--emerald-800);
-    }
-
-    .status-badge.is-syncing {
-      background: var(--gold-50);
-      border-color: var(--border-gold);
-      color: var(--gold-700);
-    }
-
-    .status-badge.is-error {
-      background: var(--rose-100);
-      border-color: var(--rose-border);
-      color: #991b1b;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .status-badge.is-synced .status-dot {
-      background: var(--emerald-500);
-      animation: pulseGreen 2s infinite;
-    }
-
-    .status-badge.is-syncing .status-dot {
-      background: var(--gold-500);
-      animation: pulseAmber 1s infinite;
-    }
-
-    .status-badge.is-error .status-dot {
-      background: var(--rose-600);
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .status-badge.is-synced .status-dot { background: var(--emerald-500); animation: pulseGreen 2s infinite; }
+    .status-badge.is-syncing .status-dot { background: var(--gold-500); animation: pulseAmber 1s infinite; }
+    .status-badge.is-error .status-dot { background: var(--rose-600); }
 
     .top-right {
       display: inline-flex;
@@ -224,18 +174,10 @@
       white-space: nowrap;
       transition: background-color 0.15s ease, transform 0.14s ease;
     }
+    .readme-btn:hover { background: #fcecc8; }
+    .readme-btn:active { transform: scale(0.95); }
 
-    .readme-btn:hover {
-      background: #fcecc8;
-    }
-
-    .readme-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* =========================================================================
-       HERO CARD (TEDUH, RAMAH, SENTUHAN ZAMRUD & EMAS LEMBUT)
-       ========================================================================= */
+    /* HERO CARD */
     .hero-card {
       position: relative;
       background: linear-gradient(145deg, #165b47 0%, #1d7058 55%, #114738 100%);
@@ -246,7 +188,6 @@
       box-shadow: var(--shadow-hero);
       overflow: hidden;
     }
-
     .hero-card::before {
       content: "";
       position: absolute;
@@ -258,7 +199,6 @@
       right: -50px;
       pointer-events: none;
     }
-
     .hero-card::after {
       content: "";
       position: absolute;
@@ -326,25 +266,11 @@
       font-weight: 700;
       transition: background-color 0.15s ease, transform 0.14s ease;
     }
+    .tool-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .tool-btn:active { transform: scale(0.95); }
+    .tool-btn svg { width: 15px; height: 15px; flex-shrink: 0; color: #fde8b4; }
 
-    .tool-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .tool-btn:active {
-      transform: scale(0.95);
-    }
-
-    .tool-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      color: #fde8b4;
-    }
-
-    /* =========================================================================
-       GENERIC SOFT CARD
-       ========================================================================= */
+    /* GENERIC CARD */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -353,9 +279,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* =========================================================================
-       BANNER UNSYNCED
-       ========================================================================= */
+    /* BANNER UNSYNCED */
     .retry-banner {
       display: flex;
       align-items: center;
@@ -367,13 +291,7 @@
       border: 1px solid var(--rose-border);
       color: #991b1b;
     }
-
-    .retry-banner-text {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
+    .retry-banner-text { font-size: 12px; font-weight: 600; line-height: 1.35; }
     .retry-banner-btn {
       flex-shrink: 0;
       padding: 8px 12px;
@@ -385,19 +303,13 @@
       white-space: nowrap;
       transition: transform 0.12s ease;
     }
+    .retry-banner-btn:active { transform: scale(0.95); }
 
-    .retry-banner-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* =========================================================================
-       INFO PERIODE OTOMATIS (SANTAI & RAPI)
-       ========================================================================= */
+    /* INFO PERIODE */
     .period-card {
       text-align: center;
       background: linear-gradient(180deg, #ffffff 0%, #fcfbf7 100%);
     }
-
     .period-pill-row {
       display: flex;
       align-items: center;
@@ -405,7 +317,6 @@
       gap: 8px;
       margin-bottom: 6px;
     }
-
     .period-tag {
       display: inline-flex;
       align-items: center;
@@ -416,7 +327,6 @@
       font-size: 11px;
       font-weight: 800;
     }
-
     .period-hijri-tag {
       display: inline-flex;
       align-items: center;
@@ -427,34 +337,12 @@
       font-size: 11px;
       font-weight: 800;
     }
+    .period-range-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .period-doa-sub { margin: 5px 0 0; font-size: 12.5px; font-weight: 500; color: var(--text-sub); }
+    .period-doa-sub strong { color: var(--emerald-800); }
+    .period-auto-sub { margin: 6px 0 0; font-size: 11px; color: var(--text-muted); }
 
-    .period-range-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .period-doa-sub {
-      margin: 5px 0 0;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-sub);
-    }
-
-    .period-doa-sub strong {
-      color: var(--emerald-800);
-    }
-
-    .period-auto-sub {
-      margin: 6px 0 0;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* =========================================================================
-       BANNER KHATAM PENUH (30 JUZ)
-       ========================================================================= */
+    /* BANNER KHATAM PENUH */
     .khatam-banner {
       background: linear-gradient(135deg, #ecfdf5 0%, #fef9e7 100%);
       border: 1.5px solid var(--border-gold);
@@ -465,7 +353,6 @@
       gap: 12px;
       box-shadow: var(--shadow-soft);
     }
-
     .khatam-icon {
       width: 44px;
       height: 44px;
@@ -478,23 +365,10 @@
       font-size: 21px;
       flex-shrink: 0;
     }
+    .khatam-title { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--emerald-900); }
+    .khatam-desc { margin: 2px 0 0; font-size: 12px; color: var(--text-sub); }
 
-    .khatam-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--emerald-900);
-    }
-
-    .khatam-desc {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    /* =========================================================================
-       PROGRESS CARD & 3 TOMBOL WHATSAPP
-       ========================================================================= */
+    /* PROGRES & WHATSAPP */
     .progress-head {
       display: flex;
       align-items: flex-end;
@@ -502,34 +376,10 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-
-    .progress-kicker {
-      margin: 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .progress-big {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      margin-top: 2px;
-    }
-
-    .progress-juz {
-      font-size: 23px;
-      font-weight: 800;
-      color: var(--emerald-900);
-      letter-spacing: -0.02em;
-    }
-
-    .progress-pct {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--emerald-600);
-    }
-
+    .progress-kicker { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .progress-big { display: flex; align-items: baseline; gap: 7px; margin-top: 2px; }
+    .progress-juz { font-size: 23px; font-weight: 800; color: var(--emerald-900); letter-spacing: -0.02em; }
+    .progress-pct { font-size: 13.5px; font-weight: 800; color: var(--emerald-600); }
     .progress-legend {
       font-size: 11px;
       font-weight: 600;
@@ -548,7 +398,6 @@
       overflow: hidden;
       margin-bottom: 13px;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -563,7 +412,6 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-
     .stat-pill {
       padding: 9px 6px;
       border-radius: var(--radius-md);
@@ -571,41 +419,13 @@
       border: 1px solid transparent;
       text-align: center;
     }
+    .stat-pill-val { display: block; font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .stat-pill-lbl { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-sub); }
+    .stat-pill.is-done { background: var(--emerald-50); border-color: var(--border-emerald); }
+    .stat-pill.is-done .stat-pill-val { color: var(--emerald-700); }
+    .stat-pill.is-half { background: var(--gold-50); border-color: var(--border-gold); }
+    .stat-pill.is-half .stat-pill-val { color: var(--gold-700); }
 
-    .stat-pill-val {
-      display: block;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .stat-pill-lbl {
-      display: block;
-      margin-top: 2px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .stat-pill.is-done {
-      background: var(--emerald-50);
-      border-color: var(--border-emerald);
-    }
-
-    .stat-pill.is-done .stat-pill-val {
-      color: var(--emerald-700);
-    }
-
-    .stat-pill.is-half {
-      background: var(--gold-50);
-      border-color: var(--border-gold);
-    }
-
-    .stat-pill.is-half .stat-pill-val {
-      color: var(--gold-700);
-    }
-
-    /* 3 Tombol WhatsApp */
     .wa-actions {
       display: grid;
       grid-template-columns: 1.15fr 1fr 0.95fr;
@@ -613,7 +433,6 @@
       padding-top: 13px;
       border-top: 1px dashed var(--border-soft);
     }
-
     .wa-btn {
       display: inline-flex;
       align-items: center;
@@ -630,64 +449,27 @@
       text-overflow: ellipsis;
       transition: transform 0.14s ease, filter 0.15s ease;
     }
+    .wa-btn:active { transform: scale(0.95); }
+    .wa-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .wa-btn-copy { background: var(--gold-100); color: var(--gold-700); border: 1px solid var(--border-gold); }
+    .wa-btn-send { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
+    .wa-btn-preview { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border-soft); }
 
-    .wa-btn:active {
-      transform: scale(0.95);
-    }
-
-    .wa-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .wa-btn-copy {
-      background: var(--gold-100);
-      color: var(--gold-700);
-      border: 1px solid var(--border-gold);
-    }
-
-    .wa-btn-send {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
-    }
-
-    .wa-btn-preview {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-    }
-
-    /* =========================================================================
-       SECTION LABEL & FILTER TABS
-       ========================================================================= */
+    /* SECTION HEADING & FILTER */
     .section-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 2px 4px 0;
     }
-
-    .section-title {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--emerald-900);
-    }
-
-    .section-hint {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+    .section-title { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--emerald-900); }
+    .section-hint { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-
     .filter-btn {
       padding: 9px 4px;
       border-radius: var(--radius-full);
@@ -702,12 +484,7 @@
       text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
-
-    .filter-btn:hover {
-      border-color: var(--border-emerald);
-      color: var(--emerald-800);
-    }
-
+    .filter-btn:hover { border-color: var(--border-emerald); color: var(--emerald-800); }
     .filter-btn.is-active {
       background: var(--emerald-800);
       border-color: var(--emerald-800);
@@ -715,14 +492,8 @@
       box-shadow: 0 4px 12px rgba(20, 83, 65, 0.22);
     }
 
-    /* =========================================================================
-       MEMBER LIST CARDS (CERAH, RAMAH, KURMA 1 BARIS RAPI)
-       ========================================================================= */
-    .member-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    /* MEMBER LIST */
+    .member-list { display: flex; flex-direction: column; gap: 9px; }
 
     .member-row {
       display: flex;
@@ -736,33 +507,12 @@
       box-shadow: 0 3px 10px rgba(20, 56, 44, 0.04);
       transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    .member-row.state-1 { background: var(--gold-50); border-color: var(--border-gold); }
+    .member-row.state-2 { background: var(--emerald-50); border-color: var(--border-emerald); }
 
-    .member-row.state-1 {
-      background: var(--gold-50);
-      border-color: var(--border-gold);
-    }
-
-    .member-row.state-2 {
-      background: var(--emerald-50);
-      border-color: var(--border-emerald);
-    }
-
-    .member-left {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .member-info {
-      min-width: 0;
-    }
-
-    .member-name-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .member-left { display: flex; align-items: center; min-width: 0; flex: 1; }
+    .member-info { min-width: 0; }
+    .member-name-row { display: flex; align-items: center; gap: 7px; }
 
     .member-aligned {
       display: inline-grid;
@@ -774,24 +524,10 @@
       letter-spacing: 0.01em;
       white-space: pre;
     }
-
-    .init-col {
-      color: var(--emerald-900);
-    }
-
-    .colon-col {
-      color: var(--gold-600);
-      text-align: center;
-    }
-
-    .juz-col {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .member-row.state-2 .juz-col {
-      color: var(--emerald-800);
-    }
+    .init-col { color: var(--emerald-900); }
+    .colon-col { color: var(--gold-600); text-align: center; }
+    .juz-col { color: var(--text-main); font-weight: 700; }
+    .member-row.state-2 .juz-col { color: var(--emerald-800); }
 
     .pending-dot {
       width: 7px;
@@ -801,23 +537,11 @@
       flex-shrink: 0;
     }
 
-    .member-status {
-      display: inline-block;
-      margin-top: 2px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
+    .member-status { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .member-row.state-1 .member-status { color: var(--gold-700); }
+    .member-row.state-2 .member-status { color: var(--emerald-600); }
 
-    .member-row.state-1 .member-status {
-      color: var(--gold-700);
-    }
-
-    .member-row.state-2 .member-status {
-      color: var(--emerald-600);
-    }
-
-    /* Thumb-Friendly Kurma Button (LOCKED SINGLE LINE) */
+    /* TOMBOL KURMA 1 BARIS */
     .kurma-btn {
       flex-shrink: 0;
       min-width: 96px;
@@ -835,17 +559,8 @@
       font-weight: 700;
       transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .kurma-btn:active {
-      transform: scale(0.92);
-    }
-
-    .kurma-btn.state-1 {
-      background: var(--gold-100);
-      border-color: var(--border-gold);
-      color: var(--gold-700);
-    }
-
+    .kurma-btn:active { transform: scale(0.92); }
+    .kurma-btn.state-1 { background: var(--gold-100); border-color: var(--border-gold); color: var(--gold-700); }
     .kurma-btn.state-2 {
       background: linear-gradient(135deg, #d7f5e8 0%, #fef3d2 100%);
       border-color: var(--emerald-500);
@@ -853,13 +568,7 @@
       box-shadow: 0 3px 10px rgba(16, 185, 129, 0.15);
     }
 
-    .kurma-empty-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
+    .kurma-empty-label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
     .kurma-emoji {
       display: inline-flex;
       flex-wrap: nowrap;
@@ -871,10 +580,7 @@
       line-height: 1;
       letter-spacing: 0;
     }
-
-    .pop-anim {
-      animation: kurmaPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .pop-anim { animation: kurmaPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
     .empty-state {
       text-align: center;
@@ -887,9 +593,7 @@
       font-weight: 600;
     }
 
-    /* =========================================================================
-       PENGINGAT MENUJU MALAM DOA KHOTMIL QUR'AN (BAGIAN BAWAH)
-       ========================================================================= */
+    /* PENGINGAT MENUJU MALAM DOA KHOTMIL QUR'AN */
     .reminder-card {
       position: relative;
       border-radius: var(--radius-lg);
@@ -902,14 +606,12 @@
       gap: 13px;
       transition: all 0.25s ease;
     }
-
     .reminder-card.is-urgent {
       background: linear-gradient(135deg, #fff5d6 0%, #fffbeb 65%, #ffffff 100%);
       border: 1.5px solid #e59a18;
       box-shadow: 0 10px 24px rgba(217, 119, 6, 0.18);
       animation: gentleGlow 2.4s infinite;
     }
-
     .reminder-icon {
       width: 46px;
       height: 46px;
@@ -923,18 +625,12 @@
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(20, 83, 65, 0.08);
     }
-
     .reminder-card.is-urgent .reminder-icon {
       background: #fef0c7;
       border-color: #f59e0b;
       animation: bellSwing 2.2s ease-in-out infinite;
     }
-
-    .reminder-content {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .reminder-content { flex: 1; min-width: 0; }
     .reminder-badge {
       display: inline-flex;
       align-items: center;
@@ -946,35 +642,11 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
-
-    .reminder-card.is-urgent .reminder-badge {
-      background: #d97706;
-      color: #ffffff;
-    }
-
-    .reminder-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--emerald-900);
-      line-height: 1.3;
-    }
-
-    .reminder-card.is-urgent .reminder-title {
-      color: #92400e;
-    }
-
-    .reminder-desc {
-      margin: 4px 0 0;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      line-height: 1.45;
-    }
-
-    .reminder-card.is-urgent .reminder-desc {
-      color: #78350f;
-    }
-
+    .reminder-card.is-urgent .reminder-badge { background: #d97706; }
+    .reminder-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--emerald-900); line-height: 1.3; }
+    .reminder-card.is-urgent .reminder-title { color: #92400e; }
+    .reminder-desc { margin: 4px 0 0; font-size: 12.5px; color: var(--text-sub); line-height: 1.45; }
+    .reminder-card.is-urgent .reminder-desc { color: #78350f; }
     .reminder-meta {
       margin: 8px 0 0;
       padding-top: 8px;
@@ -983,15 +655,12 @@
       font-weight: 700;
       color: var(--emerald-800);
     }
-
     .reminder-card.is-urgent .reminder-meta {
       border-top-color: rgba(217, 119, 6, 0.25);
       color: #b45309;
     }
 
-    /* =========================================================================
-       MENU LINK APLIKASI LAINNYA (BAGIAN PALING BAWAH)
-       ========================================================================= */
+    /* MENU APLIKASI ISLAMI LAINNYA */
     .other-apps-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
@@ -999,7 +668,6 @@
       padding: 16px;
       box-shadow: var(--shadow-soft);
     }
-
     .other-apps-head {
       display: flex;
       align-items: center;
@@ -1007,26 +675,14 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
-    .other-apps-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--emerald-900);
-    }
-
-    .other-apps-sub {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .other-apps-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--emerald-900); }
+    .other-apps-sub { margin: 2px 0 0; font-size: 11.5px; color: var(--text-muted); }
 
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 9px;
     }
-
     .app-link-tile {
       display: flex;
       align-items: center;
@@ -1039,16 +695,12 @@
       color: var(--text-main);
       transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
-
     .app-link-tile:hover {
       background: var(--emerald-50);
       border-color: var(--border-emerald);
       box-shadow: 0 4px 12px rgba(20, 83, 65, 0.08);
     }
-
-    .app-link-tile:active {
-      transform: scale(0.96);
-    }
+    .app-link-tile:active { transform: scale(0.96); }
 
     .app-tile-icon {
       width: 38px;
@@ -1060,39 +712,15 @@
       font-size: 18px;
       flex-shrink: 0;
     }
-
     .app-tile-icon.is-mushaf { background: #e6f6ee; }
     .app-tile-icon.is-hadits { background: #fef3d6; }
     .app-tile-icon.is-hisab  { background: #e8f1fb; }
     .app-tile-icon.is-waris  { background: #f3ecfc; }
 
-    .app-tile-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .app-tile-name {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-
-    .app-tile-desc {
-      display: block;
-      margin-top: 2px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .app-tile-arrow {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--emerald-700);
-      flex-shrink: 0;
-    }
+    .app-tile-info { min-width: 0; flex: 1; }
+    .app-tile-name { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+    .app-tile-desc { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
+    .app-tile-arrow { font-size: 13px; font-weight: 800; color: var(--emerald-700); flex-shrink: 0; }
 
     .footer-note {
       text-align: center;
@@ -1102,25 +730,13 @@
     }
 
     @media (max-width: 400px) {
-      .member-aligned {
-        font-size: 14px;
-      }
-      .kurma-btn {
-        min-width: 86px;
-        height: 43px;
-        padding: 0 8px;
-      }
-      .kurma-emoji {
-        font-size: 19px;
-      }
-      .apps-grid {
-        grid-template-columns: 1fr;
-      }
+      .member-aligned { font-size: 14px; }
+      .kurma-btn { min-width: 86px; height: 43px; padding: 0 8px; }
+      .kurma-emoji { font-size: 19px; }
+      .apps-grid { grid-template-columns: 1fr; }
     }
 
-    /* =========================================================================
-       MODALS (HANGAT, BERSIH & NYAMAN DIBACA)
-       ========================================================================= */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1132,18 +748,10 @@
       justify-content: center;
       padding: 0;
     }
-
     @media (min-width: 520px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
+      .modal-backdrop { align-items: center; padding: 16px; }
     }
-
-    .modal-backdrop.is-center {
-      align-items: center;
-      padding: 16px;
-    }
+    .modal-backdrop.is-center { align-items: center; padding: 16px; }
 
     .modal-card {
       width: 100%;
@@ -1158,17 +766,10 @@
       overflow: hidden;
       animation: slideUp 0.2s ease-out;
     }
-
     @media (min-width: 520px) {
-      .modal-card {
-        border-radius: 24px;
-      }
+      .modal-card { border-radius: 24px; }
     }
-
-    .modal-card.is-sm {
-      max-width: 390px;
-      border-radius: 22px;
-    }
+    .modal-card.is-sm { max-width: 390px; border-radius: 22px; }
 
     .modal-head {
       background: linear-gradient(135deg, #165b47 0%, #114738 100%);
@@ -1179,23 +780,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .modal-head.is-danger {
-      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .modal-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: rgba(236, 253, 245, 0.85);
-    }
+    .modal-head.is-danger { background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: #ffffff; }
+    .modal-sub { margin: 2px 0 0; font-size: 12px; color: rgba(236, 253, 245, 0.85); }
 
     .modal-close {
       width: 34px;
@@ -1209,10 +796,7 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-
-    .modal-close:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.26); }
 
     .modal-body {
       padding: 16px 18px;
@@ -1234,10 +818,7 @@
       justify-content: flex-end;
       gap: 8px;
     }
-
-    .modal-foot.space-between {
-      justify-content: space-between;
-    }
+    .modal-foot.space-between { justify-content: space-between; }
 
     .btn {
       display: inline-flex;
@@ -1251,46 +832,14 @@
       text-decoration: none;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
+    .btn:active { transform: scale(0.95); }
+    .btn-primary { background: var(--emerald-800); color: #ffffff; }
+    .btn-wa { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: var(--text-main); border: 1px solid var(--border-soft); }
+    .btn-gold-outline { background: var(--gold-100); color: var(--gold-700); border: 1px solid var(--border-gold); }
+    .btn-danger { background: var(--rose-600); color: #ffffff; }
 
-    .btn:active {
-      transform: scale(0.95);
-    }
-
-    .btn-primary {
-      background: var(--emerald-800);
-      color: #ffffff;
-    }
-
-    .btn-wa {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-    }
-
-    .btn-gold-outline {
-      background: var(--gold-100);
-      color: var(--gold-700);
-      border: 1px solid var(--border-gold);
-    }
-
-    .btn-danger {
-      background: var(--rose-600);
-      color: #ffffff;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--emerald-900);
-      margin-bottom: 5px;
-    }
-
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--emerald-900); margin-bottom: 5px; }
     .input-text, .textarea-mono {
       width: 100%;
       padding: 10px 12px;
@@ -1304,32 +853,14 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    #preview-wa-textarea {
-      white-space: pre;
-      overflow-x: auto;
-    }
-
+    #preview-wa-textarea { white-space: pre; overflow-x: auto; }
     .input-text:focus, .textarea-mono:focus {
       border-color: var(--emerald-600);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
     }
 
-    .preview-controls-grid {
-      display: grid;
-      grid-template-columns: 115px 1fr;
-      gap: 10px;
-    }
-
-    .diag-section-title {
-      margin: 0 0 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--emerald-800);
-    }
-
+    .preview-controls-grid { display: grid; grid-template-columns: 115px 1fr; gap: 10px; }
+    .diag-section-title { margin: 0 0 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald-800); }
     .diag-box {
       padding: 12px;
       border-radius: 14px;
@@ -1340,31 +871,10 @@
       gap: 7px;
       font-size: 12px;
     }
-
-    .diag-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .diag-key {
-      color: var(--text-sub);
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .diag-val {
-      font-weight: 700;
-      color: var(--text-main);
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .diag-val.mono {
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
+    .diag-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .diag-key { color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
+    .diag-val { font-weight: 700; color: var(--text-main); text-align: right; word-break: break-word; }
+    .diag-val.mono { font-family: var(--font-mono); font-size: 11px; }
 
     .error-box {
       padding: 11px 12px;
@@ -1374,28 +884,10 @@
       color: #991b1b;
       font-size: 12px;
     }
+    .error-box code { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; word-break: break-word; }
 
-    .error-box code {
-      display: block;
-      margin-top: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      word-break: break-word;
-    }
-
-    .guide-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      color: var(--text-sub);
-    }
-
-    .guide-list strong {
-      color: var(--text-main);
-    }
-
+    .guide-list { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--text-sub); }
+    .guide-list strong { color: var(--text-main); }
     .mit-box {
       padding: 12px;
       border-radius: 14px;
@@ -1406,9 +898,7 @@
       line-height: 1.55;
     }
 
-    /* =========================================================================
-       TOAST NOTIFICATION
-       ========================================================================= */
+    /* TOAST */
     .toast {
       position: fixed;
       left: 50%;
@@ -1431,37 +921,24 @@
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    .toast-check { color: #fde8b4; font-weight: 800; }
 
-    .toast.is-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    .toast-check {
-      color: #fde8b4;
-      font-weight: 800;
-    }
-
-    /* =========================================================================
-       ANIMATIONS
-       ========================================================================= */
+    /* ANIMATIONS */
     @keyframes pulseGreen {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-
     @keyframes pulseAmber {
       0% { box-shadow: 0 0 0 0 rgba(223, 168, 46, 0.65); }
       70% { box-shadow: 0 0 0 7px rgba(223, 168, 46, 0); }
       100% { box-shadow: 0 0 0 0 rgba(223, 168, 46, 0); }
     }
-
     @keyframes gentleGlow {
       0%, 100% { box-shadow: 0 8px 20px rgba(217, 119, 6, 0.16); }
       50% { box-shadow: 0 10px 26px rgba(217, 119, 6, 0.3); }
     }
-
     @keyframes bellSwing {
       0%, 100% { transform: rotate(0deg); }
       15% { transform: rotate(12deg); }
@@ -1469,33 +946,27 @@
       45% { transform: rotate(6deg); }
       60% { transform: rotate(0deg); }
     }
-
     @keyframes kurmaPop {
       0% { transform: scale(0.7); }
       60% { transform: scale(1.22); }
       100% { transform: scale(1); }
     }
-
     @keyframes spinIcon {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
     @keyframes slideUp {
       from { transform: translateY(16px); opacity: 0.85; }
       to { transform: translateY(0); opacity: 1; }
     }
-
-    .is-spinning {
-      animation: spinIcon 0.75s linear infinite;
-    }
+    .is-spinning { animation: spinIcon 0.75s linear infinite; }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
 
-    <!-- ==================== TOP BAR ==================== -->
+    <!-- TOP BAR -->
     <div class="top-bar">
       <button id="btn-status-badge" type="button" class="status-badge is-syncing" title="Buka Diagnostik & Inspeksi Server">
         <span class="status-dot"></span>
@@ -1514,7 +985,7 @@
       </div>
     </div>
 
-    <!-- ==================== HERO HEADER ==================== -->
+    <!-- HERO HEADER -->
     <header class="hero-card">
       <div class="hero-greeting">🌿 Assalamu'alaikum • Ngaji Bareng 2 Juz</div>
       <h1 class="hero-title">MACA AL QUR-ĀN SAK MAKNANÉ</h1>
@@ -1544,7 +1015,7 @@
       </div>
     </header>
 
-    <!-- ==================== BANNER UNSYNCED ==================== -->
+    <!-- BANNER UNSYNCED -->
     <section id="retry-banner" class="retry-banner hidden">
       <div class="retry-banner-text" id="retry-banner-msg">
         Ada perubahan kurma tersimpan lokal yang belum terkirim ke Google Sheets.
@@ -1552,7 +1023,7 @@
       <button id="btn-retry-sync" type="button" class="retry-banner-btn">Kirim Ulang</button>
     </section>
 
-    <!-- ==================== INFO PERIODE OTOMATIS ==================== -->
+    <!-- INFO PERIODE OTOMATIS -->
     <section class="card period-card">
       <div class="period-pill-row">
         <span id="period-badge" class="period-tag">Periode Berjalan</span>
@@ -1567,7 +1038,7 @@
       </p>
     </section>
 
-    <!-- ==================== BANNER KHATAM PENUH ==================== -->
+    <!-- BANNER KHATAM PENUH -->
     <section id="khatam-banner" class="khatam-banner hidden">
       <div class="khatam-icon">✨</div>
       <div>
@@ -1576,7 +1047,7 @@
       </div>
     </section>
 
-    <!-- ==================== RINGKASAN PROGRES & 3 TOMBOL WHATSAPP ==================== -->
+    <!-- RINGKASAN PROGRES & 3 TOMBOL WHATSAPP -->
     <section class="card">
       <div class="progress-head">
         <div>
@@ -1608,7 +1079,6 @@
         </div>
       </div>
 
-      <!-- 3 Tombol Aksi WhatsApp -->
       <div class="wa-actions">
         <button id="btn-copy-wa" type="button" class="wa-btn wa-btn-copy">
           <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1634,7 +1104,7 @@
       </div>
     </section>
 
-    <!-- ==================== FILTER TABS ==================== -->
+    <!-- FILTER TABS -->
     <div class="section-heading">
       <h3 class="section-title">Daftar Bacaan Anggota</h3>
       <span class="section-hint">Ketuk tombol kanan untuk isi kurma</span>
@@ -1647,14 +1117,14 @@
       <button type="button" data-filter="done" class="filter-btn">Selesai 🌴🌴</button>
     </section>
 
-    <!-- ==================== DAFTAR ANGGOTA (JUZ 01-02 s/d JUZ 29-30) ==================== -->
+    <!-- DAFTAR ANGGOTA -->
     <section id="member-list" class="member-list"></section>
 
     <div id="empty-filter-state" class="empty-state hidden">
       Tidak ada anggota pada kategori filter ini.
     </div>
 
-    <!-- ==================== PENGINGAT MENUJU MALAM DOA KHOTMIL QUR'AN ==================== -->
+    <!-- PENGINGAT MENUJU MALAM DOA KHOTMIL QUR'AN (OTOMATIS HILANG DI HARI H) -->
     <section id="reminder-card" class="reminder-card hidden" aria-live="polite">
       <div id="reminder-icon" class="reminder-icon">🕌</div>
       <div class="reminder-content">
@@ -1665,11 +1135,11 @@
       </div>
     </section>
 
-    <!-- ==================== MENU LINK APLIKASI LAINNYA ==================== -->
+    <!-- MENU APLIKASI ISLAMI LAINNYA -->
     <section class="other-apps-card" aria-label="Menu aplikasi islami lainnya">
       <div class="other-apps-head">
         <div>
-          <h3 class="other-apps-title">Aplikasi Islami Lainnya</h3>
+          <h3 class="other-apps-title">Menu Aplikasi Islami Lainnya</h3>
           <p class="other-apps-sub">Akses cepat koleksi aplikasi pendukung ibadah</p>
         </div>
       </div>
@@ -1719,7 +1189,7 @@
 
   </div>
 
-  <!-- ==================== MODAL 1: DIAGNOSTIK & INSPEKSI SERVER ==================== -->
+  <!-- MODAL 1: DIAGNOSTIK & INSPEKSI SERVER -->
   <div id="modal-diag" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -1793,7 +1263,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: PREVIEW LAPORAN WHATSAPP ==================== -->
+  <!-- MODAL 2: PREVIEW LAPORAN WHATSAPP -->
   <div id="modal-preview" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -1834,7 +1304,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: KELOLA ANGGOTA ==================== -->
+  <!-- MODAL 3: KELOLA ANGGOTA -->
   <div id="modal-members" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -1865,7 +1335,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: RESET PERIODE ==================== -->
+  <!-- MODAL 4: RESET PERIODE -->
   <div id="modal-reset" class="modal-backdrop is-center hidden">
     <div class="modal-card is-sm">
       <div class="modal-head is-danger">
@@ -1889,7 +1359,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: BACA SAYA (PANDUAN & MIT LICENSE) ==================== -->
+  <!-- MODAL 5: BACA SAYA -->
   <div id="modal-readme" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-head">
@@ -1926,22 +1396,21 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span class="toast-check">✦</span>
     <span id="toast-message">Berhasil!</span>
   </div>
 
-  <!-- ==================== JAVASCRIPT (PURE ES6) ==================== -->
   <script>
     "use strict";
 
     // =========================================================================
-    // 1. CRITICAL CONFIGURATION CONSTANTS (LOCKED — DO NOT ALTER)
+    // 1. CRITICAL CONFIGURATION CONSTANTS (LOCKED)
     // =========================================================================
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpFqy8mlv76XAnbEHaWmRia9-gjFFUcVHs2rviv9j-_YgZgbsbNnMmauwESb1OK1Uh/exec";
     const APP_PUBLIC_URL = "https://faturmasrurjufri.github.io/khataman-alquran/";
-    const BASE_DATE_PARTS = { year: 2026, month: 12, day: 6 }; // Period 0 = 6 Desember 2026 (Malam Senin), +14 hari per periode
+    const BASE_DATE_PARTS = { year: 2026, month: 12, day: 6 };
     const DEFAULT_MEMBERS = [
       "FR", "WA", "MR", "HS", "AF",
       "AS", "SW", "UU", "SK", "B.YG",
@@ -1990,7 +1459,7 @@
     let lastWriteAt = 0;
 
     // =========================================================================
-    // 3. INITIAL EXTRACTOR (STRIP FULL NAME AFTER "=" FOR DISPLAY & SHARE WA)
+    // 3. INITIAL EXTRACTOR
     // =========================================================================
     function extractInitial(rawName) {
       const s = String(rawName || "").trim();
@@ -2087,7 +1556,7 @@
     }
 
     // =========================================================================
-    // 5. PURE LOCAL-CALENDAR DATE MATH (AUTO ROLLOVER AFTER MALAM SENIN END)
+    // 5. PURE LOCAL-CALENDAR DATE MATH (AUTO 14 DAYS ROLLOVER)
     // =========================================================================
     function pad2(num) {
       return String(num).padStart(2, "0");
@@ -2102,9 +1571,7 @@
     }
 
     function getPeriodStartDate(p) {
-      if (p === 0) {
-        return new Date(2026, 10, 13);
-      }
+      if (p === 0) return new Date(2026, 10, 13);
       return new Date(BASE_DATE_PARTS.year, BASE_DATE_PARTS.month - 1, BASE_DATE_PARTS.day + p * PERIOD_DAYS - 13);
     }
 
@@ -2161,14 +1628,12 @@
     function getActiveHijriYearNumber() {
       const key = getActivePeriodKey();
       const saved = state.hijriByPeriod[key];
-      if (saved && saved.trim()) {
-        return saved.trim().replace(/\s*H$/i, "");
-      }
+      if (saved && saved.trim()) return saved.trim().replace(/\s*H$/i, "");
       return getDefaultHijriYearNumber(state.periodIndex);
     }
 
     // =========================================================================
-    // 6. SERVER DATE NORMALIZATION & ±2 DAYS SNAPPING (ANTI-DISAPPEARING KURMA)
+    // 6. SERVER DATE NORMALIZATION & ±2 DAYS SNAPPING
     // =========================================================================
     function sanitizeKurma(val) {
       const n = Math.round(Number(val));
@@ -2186,15 +1651,9 @@
       const delta = diffDays - nearestIdx * PERIOD_DAYS;
 
       if (Math.abs(delta) <= 2) {
-        return {
-          key: formatPeriodKey(getPeriodEndDate(nearestIdx)),
-          exact: delta === 0
-        };
+        return { key: formatPeriodKey(getPeriodEndDate(nearestIdx)), exact: delta === 0 };
       }
-      return {
-        key: `${year}-${pad2(month)}-${pad2(day)}`,
-        exact: false
-      };
+      return { key: `${year}-${pad2(month)}-${pad2(day)}`, exact: false };
     }
 
     function parseAndSnapServerPeriodKey(rawKey) {
@@ -2202,9 +1661,7 @@
       if (!cleaned) return null;
 
       const isoMatch = cleaned.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (isoMatch) {
-        return snapYMDToOfficialPeriod(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
-      }
+      if (isoMatch) return snapYMDToOfficialPeriod(Number(isoMatch[1]), Number(isoMatch[2]), Number(isoMatch[3]));
 
       const slashMatch = cleaned.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (slashMatch) {
@@ -2288,7 +1745,7 @@
     }
 
     // =========================================================================
-    // 7. AUTOMATIC JUZ ROTATION (SORTED JUZ 01-02 UP TO JUZ 29-30)
+    // 7. AUTOMATIC JUZ ROTATION
     // =========================================================================
     function getRowsForActivePeriod() {
       const N = state.members.length;
@@ -2303,11 +1760,8 @@
         const initial = extractInitial(memberName);
 
         let rawKurma = 0;
-        if (periodData[memberName] !== undefined) {
-          rawKurma = periodData[memberName];
-        } else if (periodData[initial] !== undefined) {
-          rawKurma = periodData[initial];
-        }
+        if (periodData[memberName] !== undefined) rawKurma = periodData[memberName];
+        else if (periodData[initial] !== undefined) rawKurma = periodData[initial];
 
         const kurma = sanitizeKurma(rawKurma);
         const compositeKey = `${periodKey}::${memberName}`;
@@ -2328,7 +1782,7 @@
     }
 
     // =========================================================================
-    // 8. EXACT WHATSAPP SHARE FORMAT (LOCKED — 1 LINE, NO WRAPPING 🌴🌴)
+    // 8. EXACT WHATSAPP SHARE FORMAT (LOCKED — 1 BARIS)
     // =========================================================================
     function buildWhatsAppReport() {
       const rangeStr = formatPeriodRangeText(state.periodIndex);
@@ -2375,9 +1829,7 @@
       document.getElementById("toast-message").textContent = message;
       toastEl.classList.add("is-visible");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.remove("is-visible");
-      }, 2500);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2500);
     }
 
     function copyTextToClipboard(text, successMsg) {
@@ -2430,7 +1882,7 @@
     }
 
     // =========================================================================
-    // 10. GOOGLE SHEETS / APPS SCRIPT SYNC ENGINE (ORIGINAL WORKING ENGINE)
+    // 10. GOOGLE SHEETS / APPS SCRIPT SYNC ENGINE (LOCKED)
     // =========================================================================
     function isServerOk(json) {
       return Boolean(json && typeof json === "object" && (json.status === "ok" || json.status === "success" || json.ok === true));
@@ -2459,21 +1911,14 @@
       const myGetSeq = ++getSeq;
       const writeSeqSnapshot = writeSeq;
 
-      if (!isBackground) {
-        setSyncState("syncing", "Menghubungkan...");
-      }
+      if (!isBackground) setSyncState("syncing", "Menghubungkan...");
 
       const baseUrl = getActiveScriptUrl();
       const sep = baseUrl.includes("?") ? "&" : "?";
       const fetchUrl = `${baseUrl}${sep}t=${Date.now()}`;
 
       try {
-        const res = await fetch(fetchUrl, {
-          method: "GET",
-          redirect: "follow",
-          cache: "no-store"
-        });
-
+        const res = await fetch(fetchUrl, { method: "GET", redirect: "follow", cache: "no-store" });
         state.lastHttpStatus = `${res.status} ${res.statusText || "OK"}`.trim();
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -2489,9 +1934,7 @@
           throw new Error(json.message || json.error || "Respon Apps Script tidak berstatus ok.");
         }
 
-        if (myGetSeq !== getSeq || writeSeq !== writeSeqSnapshot) {
-          return true;
-        }
+        if (myGetSeq !== getSeq || writeSeq !== writeSeqSnapshot) return true;
 
         if (Array.isArray(json.members) && json.members.length > 0) {
           state.members = json.members.map(m => String(m).trim()).filter(Boolean);
@@ -2509,11 +1952,8 @@
         state.lastError = "";
         saveLocalCache();
 
-        if (Object.keys(unsyncedMap).length > 0) {
-          setSyncState("error", "Mode Lokal / Error");
-        } else {
-          setSyncState("synced", "Tersinkron • Sheets");
-        }
+        if (Object.keys(unsyncedMap).length > 0) setSyncState("error", "Mode Lokal / Error");
+        else setSyncState("synced", "Tersinkron • Sheets");
 
         renderAll();
         if (showSuccessToast) showToast("Berhasil tersinkron dengan Google Sheets!");
@@ -2573,12 +2013,8 @@
             }
           } else if (meta.type === "resetPeriod" && Array.isArray(meta.keys)) {
             meta.keys.forEach(({ compositeKey, seq }) => {
-              if (pendingMap[compositeKey] && pendingMap[compositeKey].seq === seq) {
-                delete pendingMap[compositeKey];
-              }
-              if (unsyncedMap[compositeKey] && unsyncedMap[compositeKey].seq <= seq) {
-                delete unsyncedMap[compositeKey];
-              }
+              if (pendingMap[compositeKey] && pendingMap[compositeKey].seq === seq) delete pendingMap[compositeKey];
+              if (unsyncedMap[compositeKey] && unsyncedMap[compositeKey].seq <= seq) delete unsyncedMap[compositeKey];
             });
             saveUnsyncedMap();
           }
@@ -2598,9 +2034,7 @@
               if (!state.progress[meta.period]) state.progress[meta.period] = {};
               state.members.forEach(m => {
                 const ck = `${meta.period}::${m}`;
-                if (!pendingMap[ck] && !unsyncedMap[ck]) {
-                  state.progress[meta.period][m] = 0;
-                }
+                if (!pendingMap[ck] && !unsyncedMap[ck]) state.progress[meta.period][m] = 0;
               });
             }
           }
@@ -2637,13 +2071,9 @@
           const remPending = Object.keys(pendingMap).length;
           const remUnsynced = Object.keys(unsyncedMap).length;
 
-          if (writeQueueCount > 0 || remPending > 0) {
-            setSyncState("syncing", "Menyimpan...");
-          } else if (remUnsynced > 0 || state.lastError) {
-            setSyncState("error", "Mode Lokal / Error");
-          } else {
-            setSyncState("synced", "Tersinkron • Sheets");
-          }
+          if (writeQueueCount > 0 || remPending > 0) setSyncState("syncing", "Menyimpan...");
+          else if (remUnsynced > 0 || state.lastError) setSyncState("error", "Mode Lokal / Error");
+          else setSyncState("synced", "Tersinkron • Sheets");
 
           renderAll();
         }
@@ -2667,20 +2097,8 @@
             ts: Date.now()
           };
           enqueuePost(
-            {
-              action: "setProgress",
-              period: item.period,
-              member: item.member,
-              kurma: item.kurma
-            },
-            {
-              type: "setProgress",
-              compositeKey: compositeKey,
-              period: item.period,
-              member: item.member,
-              kurma: item.kurma,
-              seq: seq
-            }
+            { action: "setProgress", period: item.period, member: item.member, kurma: item.kurma },
+            { type: "setProgress", compositeKey, period: item.period, member: item.member, kurma: item.kurma, seq }
           );
         });
         await writeQueue;
@@ -2688,11 +2106,8 @@
 
       const ok = await fetchFromSheets({ isBackground: false, showSuccessToast: false });
       if (showFeedback) {
-        if (ok && Object.keys(unsyncedMap).length === 0) {
-          showToast("Data tersinkron dengan Google Sheets!");
-        } else {
-          showToast("Belum tersambung — data tetap aman di HP");
-        }
+        if (ok && Object.keys(unsyncedMap).length === 0) showToast("Data tersinkron dengan Google Sheets!");
+        else showToast("Belum tersambung — data tetap aman di HP");
       }
     }
 
@@ -2719,32 +2134,13 @@
         state.progress[periodKey][initial] = nextVal;
       }
 
-      pendingMap[compositeKey] = {
-        period: periodKey,
-        member: memberName,
-        kurma: nextVal,
-        seq: seq,
-        ts: lastWriteAt
-      };
-
+      pendingMap[compositeKey] = { period: periodKey, member: memberName, kurma: nextVal, seq, ts: lastWriteAt };
       saveLocalCache();
       renderAll(memberName);
 
       enqueuePost(
-        {
-          action: "setProgress",
-          period: periodKey,
-          member: memberName,
-          kurma: nextVal
-        },
-        {
-          type: "setProgress",
-          compositeKey: compositeKey,
-          period: periodKey,
-          member: memberName,
-          kurma: nextVal,
-          seq: seq
-        }
+        { action: "setProgress", period: periodKey, member: memberName, kurma: nextVal },
+        { type: "setProgress", compositeKey, period: periodKey, member: memberName, kurma: nextVal, seq }
       );
     }
 
@@ -2756,9 +2152,7 @@
         .filter(Boolean);
 
       const unique = [];
-      cleaned.forEach(m => {
-        if (!unique.includes(m)) unique.push(m);
-      });
+      cleaned.forEach(m => { if (!unique.includes(m)) unique.push(m); });
       return unique;
     }
 
@@ -2801,13 +2195,7 @@
         if (init !== memberName && state.progress[periodKey][init] !== undefined) {
           state.progress[periodKey][init] = 0;
         }
-        pendingMap[compositeKey] = {
-          period: periodKey,
-          member: memberName,
-          kurma: 0,
-          seq: seq,
-          ts: lastWriteAt
-        };
+        pendingMap[compositeKey] = { period: periodKey, member: memberName, kurma: 0, seq, ts: lastWriteAt };
         keysMeta.push({ compositeKey, period: periodKey, member: memberName, seq });
       });
 
@@ -2839,7 +2227,6 @@
       const endUtc = Date.UTC(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
       const daysLeft = Math.round((endUtc - todayUtc) / 86400000);
 
-      // Hilang otomatis saat mulai memasuki Hari H (daysLeft <= 0)
       if (daysLeft <= 0) {
         card.classList.add("hidden");
         return;
@@ -2901,7 +2288,6 @@
         retryBanner.classList.add("hidden");
       }
 
-      // Update Modal Diagnostik
       const activePeriodKey = getActivePeriodKey();
       const activePeriodObj = state.progress[activePeriodKey] || {};
       const nonZeroEntries = Object.keys(activePeriodObj).filter(k => sanitizeKurma(activePeriodObj[k]) > 0).length;
@@ -2917,16 +2303,13 @@
 
       document.getElementById("diag-last-sync").textContent = state.lastSyncAt;
       document.getElementById("diag-http-status").textContent = state.lastHttpStatus;
-      document.getElementById("diag-pending").textContent =
-        `${Object.keys(pendingMap).length} aktif / ${unsyncedCount} tertunda`;
-
+      document.getElementById("diag-pending").textContent = `${Object.keys(pendingMap).length} aktif / ${unsyncedCount} tertunda`;
       document.getElementById("diag-active-period").textContent = activePeriodKey;
       document.getElementById("diag-server-keys").textContent =
         state.rawServerPeriodKeys.length > 0
           ? state.rawServerPeriodKeys.join(", ")
           : "(belum ada data periode di Sheet)";
-      document.getElementById("diag-period-entries").textContent =
-        `${nonZeroEntries} berisi kurma (${totalEntries} total entri)`;
+      document.getElementById("diag-period-entries").textContent = `${nonZeroEntries} berisi kurma (${totalEntries} total entri)`;
 
       const errBox = document.getElementById("diag-error-box");
       const errMsg = document.getElementById("diag-error-msg");
@@ -2980,12 +2363,8 @@
       document.getElementById("pill-half-count").textContent = halfCount;
       document.getElementById("pill-none-count").textContent = noneCount;
 
-      document.getElementById("khatam-banner").classList.toggle(
-        "hidden",
-        totalTargetJuz === 0 || totalJuz < totalTargetJuz
-      );
+      document.getElementById("khatam-banner").classList.toggle("hidden", totalTargetJuz === 0 || totalJuz < totalTargetJuz);
 
-      // Update Filter Tabs
       document.querySelectorAll(".filter-btn").forEach(btn => {
         const f = btn.getAttribute("data-filter");
         if (f === "all") btn.textContent = `Semua (${totalMembers})`;
@@ -2995,7 +2374,6 @@
         btn.classList.toggle("is-active", f === state.filter);
       });
 
-      // Render Daftar Anggota (Hanya Inisial + Tanda ":" 100% Rata + 🌴🌴 1 Baris)
       const listEl = document.getElementById("member-list");
       listEl.style.setProperty("--init-col-w", `${maxInitLen + 0.4}ch`);
 
@@ -3054,10 +2432,8 @@
         emptyEl.classList.add("hidden");
       }
 
-      // Perbarui Pengingat Doa Khotmil Qur'an
       updateDoaReminder();
 
-      // Perbarui link Kirim ke WA
       const waReport = buildWhatsAppReport();
       const waUrl = `https://wa.me/?text=${encodeURIComponent(waReport)}`;
       document.getElementById("btn-send-wa").href = waUrl;
@@ -3069,13 +2445,8 @@
     // =========================================================================
     // 14. MODALS & EVENT LISTENERS
     // =========================================================================
-    function openModal(id) {
-      document.getElementById(id).classList.remove("hidden");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
-    }
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function updateLiveMembersCount() {
       const count = parseMembersText(document.getElementById("members-textarea").value).length;
@@ -3083,7 +2454,6 @@
     }
 
     function bindEvents() {
-      // 1. Diagnostik Modal
       document.getElementById("btn-status-badge").addEventListener("click", () => {
         document.getElementById("input-script-url").value = getActiveScriptUrl();
         updateSyncUI();
@@ -3113,15 +2483,10 @@
         showToast(ok ? "Tes koneksi berhasil (OK)!" : "Tes koneksi gagal — cek pesan error");
       });
 
-      document.getElementById("btn-sync-now-modal").addEventListener("click", () => {
-        retryUnsyncedAndSync(true);
-      });
-
-      // 2. Sync & Retry
+      document.getElementById("btn-sync-now-modal").addEventListener("click", () => retryUnsyncedAndSync(true));
       document.getElementById("btn-refresh").addEventListener("click", () => retryUnsyncedAndSync(true));
       document.getElementById("btn-retry-sync").addEventListener("click", () => retryUnsyncedAndSync(true));
 
-      // 3. Filter Tabs (Event Delegation)
       document.getElementById("filter-bar").addEventListener("click", e => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -3129,7 +2494,6 @@
         renderAll();
       });
 
-      // 4. Kurma List (Event Delegation)
       document.getElementById("member-list").addEventListener("click", e => {
         const btn = e.target.closest(".kurma-btn");
         if (!btn) return;
@@ -3137,7 +2501,6 @@
         if (memberName) handleToggleKurma(memberName);
       });
 
-      // 5. WhatsApp Actions & Preview Modal
       document.getElementById("btn-copy-wa").addEventListener("click", () => {
         copyTextToClipboard(buildWhatsAppReport(), "Laporan WA berhasil disalin!");
       });
@@ -3150,8 +2513,7 @@
         hijriInput.value = getActiveHijriYearNumber();
         appUrlInput.value = state.appPublicUrl || APP_PUBLIC_URL;
         previewTa.value = buildWhatsAppReport();
-        document.getElementById("btn-send-wa-preview").href =
-          `https://wa.me/?text=${encodeURIComponent(previewTa.value)}`;
+        document.getElementById("btn-send-wa-preview").href = `https://wa.me/?text=${encodeURIComponent(previewTa.value)}`;
 
         openModal("modal-preview");
       });
@@ -3165,8 +2527,7 @@
 
         const report = buildWhatsAppReport();
         document.getElementById("preview-wa-textarea").value = report;
-        document.getElementById("btn-send-wa-preview").href =
-          `https://wa.me/?text=${encodeURIComponent(report)}`;
+        document.getElementById("btn-send-wa-preview").href = `https://wa.me/?text=${encodeURIComponent(report)}`;
         renderAll();
       });
 
@@ -3180,24 +2541,18 @@
 
         const report = buildWhatsAppReport();
         document.getElementById("preview-wa-textarea").value = report;
-        document.getElementById("btn-send-wa-preview").href =
-          `https://wa.me/?text=${encodeURIComponent(report)}`;
+        document.getElementById("btn-send-wa-preview").href = `https://wa.me/?text=${encodeURIComponent(report)}`;
         renderAll();
       });
 
       document.getElementById("preview-wa-textarea").addEventListener("input", e => {
-        document.getElementById("btn-send-wa-preview").href =
-          `https://wa.me/?text=${encodeURIComponent(e.target.value)}`;
+        document.getElementById("btn-send-wa-preview").href = `https://wa.me/?text=${encodeURIComponent(e.target.value)}`;
       });
 
       document.getElementById("btn-copy-from-preview").addEventListener("click", () => {
-        copyTextToClipboard(
-          document.getElementById("preview-wa-textarea").value,
-          "Teks laporan berhasil disalin!"
-        );
+        copyTextToClipboard(document.getElementById("preview-wa-textarea").value, "Teks laporan berhasil disalin!");
       });
 
-      // 6. Kelola Anggota Modal
       document.getElementById("btn-open-members").addEventListener("click", () => {
         document.getElementById("members-textarea").value = state.members.join("\n");
         updateLiveMembersCount();
@@ -3214,7 +2569,6 @@
 
       document.getElementById("btn-save-members").addEventListener("click", handleSaveMembers);
 
-      // 7. Reset Periode Modal
       document.getElementById("btn-open-reset").addEventListener("click", () => {
         document.getElementById("reset-desc").textContent =
           `Seluruh tanda kurma pada periode ${formatPeriodRangeText(state.periodIndex)} (${getActivePeriodKey()}) akan diubah menjadi 0 di Google Sheets. Periode lain dan daftar anggota tetap aman.`;
@@ -3222,11 +2576,8 @@
       });
 
       document.getElementById("btn-confirm-reset").addEventListener("click", handleConfirmResetPeriod);
-
-      // 8. Baca Saya Modal
       document.getElementById("btn-open-readme").addEventListener("click", () => openModal("modal-readme"));
 
-      // 9. Global Modal Close (X, Batal, Backdrop, Escape)
       document.querySelectorAll("[data-close-modal]").forEach(btn => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
       });
@@ -3265,11 +2616,8 @@
       bindEvents();
       renderAll();
 
-      if (Object.keys(unsyncedMap).length > 0) {
-        retryUnsyncedAndSync(false);
-      } else {
-        fetchFromSheets({ isBackground: false });
-      }
+      if (Object.keys(unsyncedMap).length > 0) retryUnsyncedAndSync(false);
+      else fetchFromSheets({ isBackground: false });
     }
 
     init();
