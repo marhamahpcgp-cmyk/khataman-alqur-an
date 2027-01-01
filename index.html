@@ -1269,7 +1269,7 @@
       <div class="modal-head">
         <div>
           <h3 class="modal-title">Preview Laporan WhatsApp</h3>
-          <p class="modal-sub">Inline code per baris — tanda ":" rata &amp; 🌴🌴 lurus sejajar</p>
+          <p class="modal-sub">Monospace bersih tanpa blok abu-abu — tanda ":" &amp; 🌴🌴 lurus 1 baris</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="modal-preview" aria-label="Tutup">✕</button>
       </div>
@@ -1377,7 +1377,7 @@
             <li><strong>Cara Klik Kurma:</strong> Ketuk tombol di kanan inisial Anda. 1x = <strong>🌴 (1 Juz)</strong>, 2x = <strong>🌴🌴 (Kholas 2 Juz)</strong>, 3x = <strong>Belum (0)</strong>.</li>
             <li><strong>Otomatis Berganti Periode (Malam Senin):</strong> Aplikasi otomatis menampilkan periode aktif dan berganti ke periode berikutnya (+14 hari) satu hari setelah tanggal akhir, sekaligus menggeser jatah juz secara otomatis.</li>
             <li><strong>Pengingat Malam Doa Khotmil Qur'an:</strong> Di bagian bawah halaman tampil pengingat otomatis hingga H-1 (<em>"Jangan Lupa, Besok Malam Doa Khotmil Qur'an!"</em>) dan otomatis hilang saat memasuki Hari H.</li>
-            <li><strong>Cara Share WhatsApp:</strong> Gunakan tombol <strong>Salin Laporan WA</strong>, <strong>Kirim ke WA</strong>, atau <strong>Preview WA</strong>. Tiap baris dibungkus <em>inline code</em> agar tanda <code>:</code> dan posisi 🌴🌴 lurus sejajar dari atas ke bawah.</li>
+            <li><strong>Cara Share WhatsApp:</strong> Gunakan tombol <strong>Salin Laporan WA</strong>, <strong>Kirim ke WA</strong>, atau <strong>Preview WA</strong>. Teks laporan tampil bersih tanpa blok abu-abu dengan tanda <code>:</code> dan 🌴🌴 lurus 1 baris.</li>
             <li><strong>Sinkronisasi Google Sheets:</strong> Setiap ketukan langsung tersimpan lokal dan dikirim ke Google Sheets. Ketuk badge status di pojok kiri atas untuk mengecek status koneksi &amp; inspeksi data server.</li>
           </ul>
         </div>
@@ -1782,7 +1782,7 @@
     }
 
     // =========================================================================
-    // 8. WHATSAPP SHARE FORMAT (OPSI 2: INLINE CODE PER BARIS, KURMA DI LUAR)
+    // 8. WHATSAPP SHARE FORMAT (3 BACKTICK POLOS + NBSP ANTI-GESER + 1 BARIS)
     // =========================================================================
     function buildWhatsAppReport() {
       const rangeStr = formatPeriodRangeText(state.periodIndex);
@@ -1793,17 +1793,20 @@
 
       const maxLen = rows.reduce((max, r) => Math.max(max, r.initial.length), 0);
       const padWidth = Math.max(4, maxLen);
-      const bt = "\x60";
 
       const memberLines = rows.map(r => {
-        const paddedInit = r.initial.padEnd(padWidth, " ");
-        const codePart = `${bt}${paddedInit}:${r.juzLabel}=${bt}`;
-        if (r.kurma === 2) return `${codePart} 🌴\u2060🌴`;
-        if (r.kurma === 1) return `${codePart} 🌴`;
-        return codePart;
+        const padCount = Math.max(0, padWidth - r.initial.length);
+        // Sisipkan \u2060 setelah titik agar B.AW tidak jadi link hijau,
+        // dan pakai \u00A0 (non-breaking space) agar tidak dipadatkan WhatsApp
+        const safeInit = r.initial.replace(/\./g, ".\u2060") + "\u00A0".repeat(padCount);
+        const compactJuz = `Juz${r.j1}-${r.j2}`;
+        if (r.kurma === 2) return `${safeInit}:${compactJuz}=🌴\u2060🌴`;
+        if (r.kurma === 1) return `${safeInit}:${compactJuz}=🌴`;
+        return `${safeInit}:${compactJuz}=`;
       });
 
-      const alignedBlock = memberLines.join("\n");
+      const monoFence = "\x60\x60\x60";
+      const alignedBlock = `${monoFence}${memberLines.join("\n")}${monoFence}`;
 
       return [
         "*MACA AL QUR-ĀN SAK MAKNANÉ*",
